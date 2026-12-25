@@ -15,6 +15,7 @@
 #include <e32std.h>
 #include <e32base.h>
 #include <lbsposition.h>
+#include "HTTPClient2.h"
 
 
 // Forward declarations
@@ -29,7 +30,7 @@ class MElevationObserver;
  *  CElevation
  * 
  */
-class CElevation : public CBase
+class CElevation : public CBase, public MHTTPClientObserver
 	{
 public:
 	// Constructors and destructor
@@ -61,9 +62,23 @@ private:
 	 */
 	void ConstructL();
 	
+	
+	// From MHTTPClientObserver
+private:		
+	virtual void OnHTTPResponseDataChunkRecieved(const RHTTPTransaction aTransaction,
+			const TDesC8 &aDataChunk, TInt anOverallDataSize, TBool anIsLastChunk);
+	virtual void OnHTTPResponse(const RHTTPTransaction aTransaction);
+	virtual void OnHTTPError(TInt aError, const RHTTPTransaction aTransaction);
+	virtual void OnHTTPHeadersRecieved(const RHTTPTransaction aTransaction);
+	
+	
 	// New members
 private:
 	MElevationObserver* iObserver;
+	CHTTPClient2* iHttpClient;
+	HBufC8* iResponseBuff;
+	
+	void ProcessApiResponseL();
 	
 public:
 	void GetElevationL(const TCoordinate& aCoord);

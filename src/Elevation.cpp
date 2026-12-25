@@ -9,6 +9,7 @@
  */
 
 #include "Elevation.h"
+#include "S60MapsAppUi.h"
 
 CElevation::CElevation(MElevationObserver* aObserver)
 		: iObserver(aObserver)
@@ -18,6 +19,7 @@ CElevation::CElevation(MElevationObserver* aObserver)
 
 CElevation::~CElevation()
 	{
+	delete iHttpClient;
 	}
 
 CElevation* CElevation::NewLC(MElevationObserver* aObserver)
@@ -37,15 +39,75 @@ CElevation* CElevation::NewL(MElevationObserver* aObserver)
 
 void CElevation::ConstructL()
 	{
-
+	CS60MapsAppUi* appUi = static_cast<CS60MapsAppUi*>(CCoeEnv::Static()->AppUi());
+	iHttpClient = CHTTPClient2::NewL(this,appUi->iSockServ, appUi->iConn);
 	}
 
 void CElevation::GetElevationL(const TCoordinate& aCoord)
+	{ // Documentation: https://www.open-elevation.com/#api-docs
+	
+	_LIT8(KApiUrlBegin, "https://api.open-elevation.com/api/v1/lookup?locations=");
+	
+	RBuf8 url;
+	url.CreateL(KApiUrlBegin().Length() + 32);
+	CleanupClosePushL(url);
+	
+	////////////////////////
+	// todo: по сути дублирует COrsRoutingApi::CoordToDes8(
+	TRealFormat realFmt;
+	realFmt.iType = KRealFormatFixed;
+	realFmt.iPlaces = 6;
+	realFmt.iPoint = '.';
+	realFmt.iTriLen = 0;
+	////////////////////////
+	
+	url.Copy(KApiUrlBegin);
+	url.AppendNum(aCoord.Latitude(), realFmt);
+	url.Append(',');
+	url.AppendNum(aCoord.Longitude(), realFmt);
+	
+	iHttpClient->GetL(url);
+	
+	CleanupStack::PopAndDestroy(1, &url);
+	}
+
+void CElevation::ProcessApiResponseL()
 	{
-	////
-	TElevationResult res;
-	res.iCoord.SetCoordinate(aCoord.Latitude(), aCoord.Latitude());
-	res.iEleInMeters = 123.45;
-	iObserver->OnElevationSuccess(res);
-	/////
+	///////
+	TElevationResult r;
+	r.iEleInMeters=123.456;
+	iObserver->OnElevationSuccess(r);
+	////////
+	}
+
+void CElevation::OnHTTPResponseDataChunkRecieved(const RHTTPTransaction /*aTransaction*/,
+		const TDesC8 &aDataChunk, TInt anOverallDataSize, TBool /*anIsLastChunk*/)
+	{
+	if (iResponseBuff == NULL)
+		{
+		iResponseBuff = HBufC8::NewL(anOverallDataSize);
+		}
+	
+	iResponseBuff->Des().Append(aDataChunk);
+	}
+
+void CElevation::OnHTTPResponse(const RHTTPTransaction /*aTransaction*/)
+	{
+	TRAP_IGNORE(ProcessApiResponseL());
+	
+	delete iResponseBuff;
+	iResponseBuff = NULL;
+	}
+
+void CElevation::OnHTTPError(TInt aError, const RHTTPTransaction /*aTransaction*/)
+	{
+	delete iResponseBuff;
+	iResponseBuff = NULL;
+	
+	TRAP_IGNORE(iObserver->OnElevationFailedL(aError));
+	}
+
+void CElevation::OnHTTPHeadersRecieved(const RHTTPTransaction /*aTransaction*/)
+	{
+	
 	}
