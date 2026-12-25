@@ -16,12 +16,14 @@
 #include "S60Maps.hrh"
 #include "UpdateChecker.h"
 #include "Routing.h"
+#include "Elevation.h"
 
 
 // Classes
 
 class CMapView : public CAknView, public MSearchObserver,
-		public MUpdateCheckerObserver, public MRoutingObserver
+		public MUpdateCheckerObserver, public MRoutingObserver,
+		public MElevationObserver
 	{
 	// Constructors / destructors
 public:
@@ -69,6 +71,11 @@ private:
 	virtual void OnRouteFound();
 	virtual void OnRouteFailedL();
 	
+	// From MElevationObserver
+private:
+	virtual void OnElevationSuccess(const TElevationResult& aRes);
+	virtual void OnElevationFailedL(TInt aError);
+	
 	
 	// Custom properties and methods
 public:
@@ -79,6 +86,8 @@ public:
 				{ return iSearch; };
 	inline CRouting* Routing()
 		{ return iRouting; }
+	//inline CElevation* Elevation()
+	//	{return iElevation;}
 	
 private:
 	// Constants
@@ -129,7 +138,7 @@ private:
 	CSearch* iSearch;
 	CUpdateChecker* iUpdChecker; // "lazy" initialization
 	CRouting* iRouting;
-	
+	CElevation* iElevation;	
 
 	};
 

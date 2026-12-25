@@ -30,6 +30,7 @@ CMapView::CMapView()
 
 CMapView::~CMapView()
 	{
+	delete iElevation;
 	delete iRouting;
 	delete iUpdChecker;
 	delete iSearch;
@@ -77,6 +78,8 @@ void CMapView::ConstructL()
 	iSearch = CSearch::NewL(this);
 	
 	iRouting = CRouting::NewL(this);
+	
+	iElevation = CElevation::NewL(this);
 	}
 
 TUid CMapView::Id() const
@@ -1127,12 +1130,16 @@ void CMapView::HandleRouteReverseL()
 
 void CMapView::HandleGetElevationL()
 	{
+	iElevation->GetElevationL(iMapControl->GetCenterCoordinate());
+	}
+
+void CMapView::OnElevationSuccess(const TElevationResult& aRes)
+	{
 	TBuf<32> msg;	
 	_LIT(KMsgFmt, "%.1f %S");
-	TReal elev = 123.4567;
 	HBufC* m = iEikonEnv->AllocReadResourceLC(R_METERS_UNIT_SHORT);
 	HBufC* ele = iEikonEnv->AllocReadResourceLC(R_ELEVATION);
-	msg.Format(KMsgFmt, elev, &*m);
+	msg.Format(KMsgFmt, aRes.iEleInMeters, &*m);
 	
 	CAknMessageQueryDialog* dlg = new (ELeave) CAknMessageQueryDialog();
 	CleanupStack::PushL(dlg);
@@ -1143,4 +1150,9 @@ void CMapView::HandleGetElevationL()
 	dlg->RunLD();
 	
 	CleanupStack::PopAndDestroy(2,m);
+	}
+
+void CMapView::OnElevationFailedL(TInt aError)
+	{
+	//...
 	}

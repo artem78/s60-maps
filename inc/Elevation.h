@@ -1,0 +1,90 @@
+/*
+ ============================================================================
+ Name		: Elevation.h
+ Author	  : artem78
+ Version	 : 
+ Copyright   : 
+ Description : CElevation declaration
+ ============================================================================
+ */
+
+#ifndef ELEVATION_H
+#define ELEVATION_H
+
+// INCLUDES
+#include <e32std.h>
+#include <e32base.h>
+#include <lbsposition.h>
+
+
+// Forward declarations
+
+class TElevationResult;
+class MElevationObserver;
+
+
+// CLASS DECLARATION
+
+/**
+ *  CElevation
+ * 
+ */
+class CElevation : public CBase
+	{
+public:
+	// Constructors and destructor
+
+	/**
+	 * Destructor.
+	 */
+	~CElevation();
+
+	/**
+	 * Two-phased constructor.
+	 */
+	static CElevation* NewL(MElevationObserver* aObserver);
+
+	/**
+	 * Two-phased constructor.
+	 */
+	static CElevation* NewLC(MElevationObserver* aObserver);
+
+private:
+
+	/**
+	 * Constructor for performing 1st stage construction
+	 */
+	CElevation(MElevationObserver* aObserver);
+
+	/**
+	 * EPOC default constructor for performing 2nd stage construction
+	 */
+	void ConstructL();
+	
+	// New members
+private:
+	MElevationObserver* iObserver;
+	
+public:
+	void GetElevationL(const TCoordinate& aCoord);
+
+	};
+
+class MElevationObserver
+	{
+protected:
+	virtual void OnElevationSuccess(const TElevationResult& aRes) = 0;
+	virtual void OnElevationFailedL(TInt aError) = 0;
+	
+	friend class CElevation;
+	};
+
+class TElevationResult
+	{
+public:
+	TCoordinate iCoord; // lat+lon
+	TReal iEleInMeters;
+	//TBuf<32> iDataSet;
+	};
+
+#endif // ELEVATION_H
