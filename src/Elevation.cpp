@@ -10,6 +10,7 @@
 
 #include "Elevation.h"
 #include "S60MapsAppUi.h"
+#include <utf.h>
 
 CElevation::CElevation(MElevationObserver* aObserver)
 		: iObserver(aObserver)
@@ -73,11 +74,32 @@ void CElevation::GetElevationL(const TCoordinate& aCoord)
 
 void CElevation::ProcessApiResponseL()
 	{
-	///////
-	TElevationResult r;
-	r.iEleInMeters=123.456;
-	iObserver->OnElevationSuccess(r);
-	////////
+	CJsonParser* parser = new (ELeave) CJsonParser();
+	CleanupStack::PushL(parser);
+	
+	HBufC* jsonData = CnvUtfConverter::ConvertToUnicodeFromUtf8L(*iResponseBuff);
+	CleanupStack::PushL(jsonData);
+
+	parser->StartDecodingL(*jsonData);
+	
+	_LIT(KLatPath, "[results][0][latitude]");
+	_LIT(KLonPath, "[results][0][longitude]");
+	_LIT(KElePath, "[results][0][elevation]");
+	//_LIT(KDsPath,  "[results][0][dataset]");
+
+	TElevationResult result;
+	
+	TReal64 lat, lon;
+	parser->GetParameterValueL(KLatPath, lat);
+	parser->GetParameterValueL(KLonPath, lon);
+	result.iCoord.SetCoordinate(lat, lon);
+	
+	parser->GetParameterValueL(KElePath, result.iEleInMeters);
+	// ... parse dataset ...
+	
+	iObserver->OnElevationSuccess(result);
+	
+	CleanupStack::PopAndDestroy(2, parser);
 	}
 
 void CElevation::OnHTTPResponseDataChunkRecieved(const RHTTPTransaction /*aTransaction*/,
