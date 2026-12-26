@@ -215,12 +215,6 @@ void CSearch::RunApiReqestL()
 	
 	CS60MapsAppUi* appUi = static_cast<CS60MapsAppUi*>(CCoeEnv::Static()->AppUi());
 	
-	TRealFormat realFmt;
-	realFmt.iType = KRealFormatFixed;
-	realFmt.iPlaces = 6;
-	realFmt.iPoint = '.';
-	realFmt.iTriLen = 0;
-	
 	HBufC8* utf8Query = CnvUtfConverter::ConvertFromUnicodeToUtf8L(iQuery);
 	CleanupStack::PushL(utf8Query);
 	
@@ -234,13 +228,14 @@ void CSearch::RunApiReqestL()
 	url.Copy(KApiBaseUrl);
 	url.Append(*encodedQuery);
 	url.Append(KViewboxArg);
-	url.AppendNum(iPreferredBounds.iTlCoord.Longitude(), realFmt); // lon1
+	TBuf8<32> coordBuf;
+	MiscUtils::CoordToDes8(iPreferredBounds.iTlCoord, coordBuf); // lon1,lat1
+	url.Append(coordBuf);
+	
 	url.Append(',');
-	url.AppendNum(iPreferredBounds.iTlCoord.Latitude(), realFmt); // lat1
-	url.Append(',');
-	url.AppendNum(iPreferredBounds.iBrCoord.Longitude(), realFmt); // lon2
-	url.Append(',');
-	url.AppendNum(iPreferredBounds.iBrCoord.Latitude(), realFmt); // lat2
+	
+	MiscUtils::CoordToDes8(iPreferredBounds.iBrCoord, coordBuf); // lon2,lat2
+	url.Append(coordBuf);
 	
 	TBuf</*3*/2> langCode;
 	MiscUtils::LanguageToIso639Code(appUi->Settings()->iLanguage, langCode);

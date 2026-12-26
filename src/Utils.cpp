@@ -947,6 +947,21 @@ void MiscUtils::SecondsToDesL(/*TReal*/ TInt aSeconds, TDes& aDes)
 		}
 	}
 
+void MiscUtils::CoordToDes8(const TCoordinate& aCoord, TDes8& aDes, TBool aOrderLonThenLat,
+		TInt aPrecision)
+	{
+	TRealFormat realFmt;
+	realFmt.iType = KRealFormatFixed;
+	realFmt.iPlaces = aPrecision;
+	realFmt.iPoint = '.';
+	realFmt.iTriLen = 0;
+	
+	aDes.Zero();
+	aDes.Num(aOrderLonThenLat ? aCoord.Longitude() : aCoord.Latitude(), realFmt);
+	aDes.Append(',');
+	aDes.AppendNum(aOrderLonThenLat ? aCoord.Latitude() : aCoord.Longitude(), realFmt);
+	}
+
 
 // CWindowGcEx
 

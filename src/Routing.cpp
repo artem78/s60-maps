@@ -200,11 +200,11 @@ void COrsRoutingApi::SendRequestL(const TCoordinate& aSrcCoord, const TCoordinat
 	
 	TBuf8<32> srcDes, dstDes;
 	
-	CoordToDes8(aSrcCoord, srcDes);
+	MiscUtils::CoordToDes8(aSrcCoord, srcDes);
 	HBufC8* encodedSrc = EscapeUtils::EscapeEncodeL(srcDes, EscapeUtils::EEscapeUrlEncoded);
 	CleanupStack::PushL(encodedSrc);
 	
-	CoordToDes8(aDstCoord, dstDes);
+	MiscUtils::CoordToDes8(aDstCoord, dstDes);
 	HBufC8* encodedDst = EscapeUtils::EscapeEncodeL(dstDes, EscapeUtils::EEscapeUrlEncoded);
 	CleanupStack::PushL(encodedDst);
 	
@@ -251,20 +251,6 @@ void COrsRoutingApi::SendRequestL(const TCoordinate& aSrcCoord, const TCoordinat
 	iHttpClient->GetL(apiUrl);
 	
 	CleanupStack::PopAndDestroy(4, encodedSrc);
-	}
-
-void COrsRoutingApi::CoordToDes8(const TCoordinate& aCoord, TDes8& aDes, TInt aPrecision)
-	{
-	TRealFormat realFmt;
-	realFmt.iType = KRealFormatFixed;
-	realFmt.iPlaces = /*6*/ aPrecision;
-	realFmt.iPoint = '.';
-	realFmt.iTriLen = 0;
-	
-	aDes.Zero();
-	aDes.Num(aCoord.Longitude(), realFmt);
-	aDes.Append(',');
-	aDes.AppendNum(aCoord.Latitude(), realFmt);
 	}
 
 void COrsRoutingApi::OnHTTPResponseDataChunkRecieved(const RHTTPTransaction aTransaction,
