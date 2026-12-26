@@ -201,6 +201,8 @@ void CSearch::ParseApiResponseL()
 void CSearch::RunApiReqestL()
 	{
 	// Api docs: https://nominatim.org/release-docs/develop/api/Search/
+	// Sample request:
+	//	https://nominatim.openstreetmap.org/search?format=json&q=Cape%20town&viewbox=14.326172,-23.362429,24.873047,-35.567980&accept-language=ru&limit=25
 	
 	DEBUG(_L("begin"));
 	__ASSERT_DEBUG(iQuery != KNullDesC, Panic());

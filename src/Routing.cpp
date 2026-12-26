@@ -195,6 +195,9 @@ COrsRoutingApi::~COrsRoutingApi()
 
 void COrsRoutingApi::SendRequestL(const TCoordinate& aSrcCoord, const TCoordinate& aDstCoord, TRouteProfile aProfile)
 	{
+	// Sample request:
+	//	https://api.heigit.org/openrouteservice/v2/directions/driving-car?api_key=PLACE_YOUR_KEY_HERE&start=-0.077934,51.489293&end=-0.070210,51.483414
+	
 	TBuf8<32> srcDes, dstDes;
 	
 	CoordToDes8(aSrcCoord, srcDes);
