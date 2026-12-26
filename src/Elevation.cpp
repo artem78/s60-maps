@@ -11,6 +11,7 @@
 #include "Elevation.h"
 #include "S60MapsAppUi.h"
 #include <utf.h>
+#include "ApiKeys.h"
 
 CElevation::CElevation(MElevationObserver* aObserver)
 		: iObserver(aObserver)
@@ -48,9 +49,10 @@ void CElevation::GetElevationL(const TCoordinate& aCoord)
 	{ // Documentation: https://www.open-elevation.com/#api-docs
 	
 	_LIT8(KApiUrlBegin, "https://api.open-elevation.com/api/v1/lookup?locations=");
+	_LIT8(KApiKeyParam, "&api_key=");
 	
 	RBuf8 url;
-	url.CreateL(KApiUrlBegin().Length() + 32);
+	url.CreateL(KApiUrlBegin().Length() + 32 + KApiKeyParam().Length() + KOpenElevationApiKey().Length());
 	CleanupClosePushL(url);
 	
 	////////////////////////
@@ -66,6 +68,11 @@ void CElevation::GetElevationL(const TCoordinate& aCoord)
 	url.AppendNum(aCoord.Latitude(), realFmt);
 	url.Append(',');
 	url.AppendNum(aCoord.Longitude(), realFmt);
+	if (KOpenElevationApiKey().Length() > 0)
+		{
+		url.Append(KApiKeyParam);
+		url.Append(KOpenElevationApiKey);
+		}
 	
 	iHttpClient->GetL(url);
 	
