@@ -236,7 +236,7 @@ void COrsRoutingApi::SendRequestL(const TCoordinate& aSrcCoord, const TCoordinat
 			profile.Set(KNullDesC8);
 		};
 	
-	_LIT8(KApiUrlFmt, "https://api.openrouteservice.org/v2/directions/%S?api_key=%S&start=%S&end=%S");
+	_LIT8(KApiUrlFmt, "https://api.heigit.org/openrouteservice/v2/directions/%S?api_key=%S&start=%S&end=%S");
 	RBuf8 apiUrl;
 	apiUrl.CreateL(KApiUrlFmt().Length() + encodedApiKey->Length() + encodedSrc->Length()
 			+ encodedDst->Length() + profile.Length());
