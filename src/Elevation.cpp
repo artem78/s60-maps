@@ -49,9 +49,9 @@ void CElevation::ConstructL()
 void CElevation::GetElevationL(const TCoordinate& aCoord)
 	{ // Documentation: https://www.open-elevation.com/#api-docs
 	// Request sample:
-	//	https://api.open-elevation.com/api/v1/lookup?locations=-34.001443,18.360558&api_key=APIKEY
+	//	https://api.open-elevation.com/api/v1/lookup?dataset=auto&locations=-34.001443,18.360558&api_key=APIKEY
 	
-	_LIT8(KApiUrlBegin, "https://api.open-elevation.com/api/v1/lookup?locations=");
+	_LIT8(KApiUrlBegin, "https://api.open-elevation.com/api/v1/lookup?dataset=auto&locations=");
 	_LIT8(KApiKeyParam, "&api_key=");
 	
 	TBuf8<32> coordBuf;
