@@ -29,6 +29,7 @@ Map and navigation app for [*Symbian OS 9.x*](https://en.wikipedia.org/wiki/Symb
 - Display and edit landmarks
 - Search
 - Routing from one place to another (walking/driving/cycling)
+- Show terrain elevation
 - Multilanguage (**[we need help with translations!](/docs/CONTRIBUTING.md#localization)**):
   - English
   - Castilian/Spanish (Spain)
