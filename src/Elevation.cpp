@@ -68,7 +68,7 @@ void CElevation::GetElevationL(const TCoordinate& aCoord)
 	url.AppendNum(aCoord.Latitude(), realFmt);
 	url.Append(',');
 	url.AppendNum(aCoord.Longitude(), realFmt);
-	if (KOpenElevationApiKey().Length() > 0)
+	if (KOpenElevationApiKey().Length() > 0) // possible to work without key
 		{
 		url.Append(KApiKeyParam);
 		url.Append(KOpenElevationApiKey);
