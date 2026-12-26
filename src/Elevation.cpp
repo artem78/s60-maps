@@ -76,7 +76,7 @@ void CElevation::GetElevationL(const TCoordinate& aCoord)
 	
 	iHttpClient->GetL(url);
 	
-	CleanupStack::PopAndDestroy(1, &url);
+	CleanupStack::PopAndDestroy(&url);
 	}
 
 void CElevation::ProcessApiResponseL()
