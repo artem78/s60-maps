@@ -12,6 +12,7 @@
 #include "S60MapsAppUi.h"
 #include <utf.h>
 #include "ApiKeys.h"
+#include "Utils.h"
 
 CElevation::CElevation(MElevationObserver* aObserver)
 		: iObserver(aObserver)
@@ -53,23 +54,16 @@ void CElevation::GetElevationL(const TCoordinate& aCoord)
 	_LIT8(KApiUrlBegin, "https://api.open-elevation.com/api/v1/lookup?locations=");
 	_LIT8(KApiKeyParam, "&api_key=");
 	
+	TBuf8<32> coordBuf;
+	MiscUtils::CoordToDes8(aCoord, coordBuf, EFalse);
+	
 	RBuf8 url;
-	url.CreateL(KApiUrlBegin().Length() + 32 + KApiKeyParam().Length() + KOpenElevationApiKey().Length());
+	url.CreateL(KApiUrlBegin().Length() + coordBuf.Length() + KApiKeyParam().Length()
+			+ KOpenElevationApiKey().Length());
 	CleanupClosePushL(url);
 	
-	////////////////////////
-	// todo: по сути дублирует COrsRoutingApi::CoordToDes8(
-	TRealFormat realFmt;
-	realFmt.iType = KRealFormatFixed;
-	realFmt.iPlaces = 6;
-	realFmt.iPoint = '.';
-	realFmt.iTriLen = 0;
-	////////////////////////
-	
 	url.Copy(KApiUrlBegin);
-	url.AppendNum(aCoord.Latitude(), realFmt);
-	url.Append(',');
-	url.AppendNum(aCoord.Longitude(), realFmt);
+	url.Append(coordBuf);
 	if (KOpenElevationApiKey().Length() > 0) // possible to work without key
 		{
 		url.Append(KApiKeyParam);
