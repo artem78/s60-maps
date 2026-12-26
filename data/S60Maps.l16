@@ -142,3 +142,4 @@ CHARACTER_SET UTF8
 
 #define qtn_reverse_route "В обратную сторону"
 #define qtn_elevation "Высота"
+#define qtn_get_elevation_failed "Ошибка получения высоты!"

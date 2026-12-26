@@ -144,3 +144,4 @@
 
 #define qtn_reverse_route "Reverse"
 #define qtn_elevation "Elevation"
+#define qtn_get_elevation_failed "Elevation retrieving failed!"

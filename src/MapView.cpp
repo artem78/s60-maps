@@ -1152,7 +1152,10 @@ void CMapView::OnElevationSuccess(const TElevationResult& aRes)
 	CleanupStack::PopAndDestroy(2,m);
 	}
 
-void CMapView::OnElevationFailedL(TInt aError)
+void CMapView::OnElevationFailedL(TInt /*aError*/)
 	{
-	//...
+	HBufC* msg = iEikonEnv->AllocReadResourceLC(R_GET_ELEVATION_FAILED);
+	CAknErrorNote* note = new (ELeave) CAknErrorNote;
+	note->ExecuteLD(*msg);
+	CleanupStack::PopAndDestroy(msg);
 	}
