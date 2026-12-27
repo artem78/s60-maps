@@ -100,7 +100,7 @@ void CElevation::ProcessApiResponseL()
 	parser->GetParameterValueL(KElePath, result.iEleInMeters);
 	// ... parse dataset ...
 	
-	iObserver->OnElevationSuccess(result);
+	iObserver->OnElevationSuccessL(result);
 	
 	CleanupStack::PopAndDestroy(2, parser);
 	}

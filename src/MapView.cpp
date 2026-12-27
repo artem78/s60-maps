@@ -1133,7 +1133,7 @@ void CMapView::HandleGetElevationL()
 	iElevation->GetElevationL(iMapControl->GetCenterCoordinate());
 	}
 
-void CMapView::OnElevationSuccess(const TElevationResult& aRes)
+void CMapView::OnElevationSuccessL(const TElevationResult& aRes)
 	{
 	TBuf<32> msg;	
 	_LIT(KMsgFmt, "%.1f %S");

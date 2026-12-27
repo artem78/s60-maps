@@ -88,7 +88,7 @@ public:
 class MElevationObserver
 	{
 protected:
-	virtual void OnElevationSuccess(const TElevationResult& aRes) = 0;
+	virtual void OnElevationSuccessL(const TElevationResult& aRes) = 0;
 	virtual void OnElevationFailedL(TInt aError) = 0;
 	
 	friend class CElevation;

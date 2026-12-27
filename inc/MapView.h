@@ -73,7 +73,7 @@ private:
 	
 	// From MElevationObserver
 private:
-	virtual void OnElevationSuccess(const TElevationResult& aRes);
+	virtual void OnElevationSuccessL(const TElevationResult& aRes);
 	virtual void OnElevationFailedL(TInt aError);
 	
 	
