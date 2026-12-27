@@ -23,5 +23,9 @@ _LIT8(KThunderForestApiKey, "PLACE_YOUR_KEY_HERE"); // Production key
 // NOTE:  Register on https://account.heigit.org/signup to get you own API-key (absolutely free)
 _LIT8(KORSApiKey, "PLACE_YOUR_KEY_HERE");
 
+// open-elevation.com
+// NOTE: you can use empty API key or get you own for free here: https://www.open-elevation.com/dashboard.html
+_LIT8(KOpenElevationApiKey, "" /* <-- place your key here or leave empty */);
+
 
 #endif /* APIKEYS_H_ */

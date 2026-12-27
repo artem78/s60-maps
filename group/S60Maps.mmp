@@ -120,4 +120,4 @@ SOURCE ConsumeString.cpp JsonParser.cpp
 DEBUGLIBRARY commdb.lib
 
 SOURCEPATH ..\src
-SOURCE UpdateChecker.cpp MapControlLayers.cpp Routing.cpp
+SOURCE UpdateChecker.cpp MapControlLayers.cpp Routing.cpp Elevation.cpp
