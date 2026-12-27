@@ -153,6 +153,7 @@ void CSettings::DoExternalizeL(RWriteStream& aStream) const
 	
 	// Added in version X.XX
 	aStream << static_cast<TInt8>(iUpdateAutoCheckInterval);
+	aStream << iLastUpdateCheck.Int64();
 	
 	// ... place new parameters here ...
 	
@@ -205,6 +206,7 @@ void CSettings::DoInternalizeL(RReadStream& aStream, TBool aLegacy, TUint16 aDat
 	
 	TCardinality zoom, language;
 	TInt8 int8Val;
+	TInt64 int64Val;
 	
 	aStream >> iLat;
 	aStream >> iLon;
@@ -260,6 +262,8 @@ void CSettings::DoInternalizeL(RReadStream& aStream, TBool aLegacy, TUint16 aDat
 	// Added in version X.XX
 	aStream >> int8Val;
 	iUpdateAutoCheckInterval = static_cast<TUpdateAutoCheckInterval>(int8Val);
+	aStream >> int64Val;
+	iLastUpdateCheck = TTime(int64Val);
 	
 	if (aConfigFileVersion <= 17) return;
 	

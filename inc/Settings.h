@@ -97,6 +97,7 @@ public:
 	TBytesCount iTotalBytesSent;
 	TRouteProfile iRouteProfile;
 	TUpdateAutoCheckInterval iUpdateAutoCheckInterval;
+	TTime iLastUpdateCheck;
 	
 public:
 	CSettings();
