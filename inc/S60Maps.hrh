@@ -74,7 +74,8 @@ enum TS60MapsSettingItemIds
 	ESettingHttpsProxyUrl,
 	ESettingUseDiskCache,
 	ESettingPositioningEnabled,
-	ESettingRouteProfile
+	ESettingRouteProfile,
+	ESettingAutoUpdateCheck
 	};
 
 // Tile providers
@@ -96,5 +97,15 @@ enum TTileProviderIdx {
 };
 //const TInt KLastTileProviderIdx = EFirstUnusedIdx - 1;
 #define KLastTileProviderIdx EFirstUnusedIdx - 1
+
+enum TUpdateAutoCheckInterval
+	{
+	EAutoUpdateDisabled,
+	EAutoUpdateEveryTime,
+	EAutoUpdateDaily,
+	EAutoUpdateEvery3Days,
+	EAutoUpdateWeekly,
+	EAutoUpdateMonthly
+	};
 
 #endif // __S60MAPS_HRH__
