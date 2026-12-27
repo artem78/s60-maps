@@ -82,7 +82,7 @@ void CMapView::ConstructL()
 	iElevation = CElevation::NewL(this);
 	
 	// Auto check for updates when program starts
-	CheckForUpdatesL();
+	CheckForUpdatesL(ETrue);
 	}
 
 TUid CMapView::Id() const
@@ -985,9 +985,11 @@ void CMapView::HandleShowControlsDlgL()
 	CleanupStack::PopAndDestroy(2, title);
 	}
 
-void CMapView::CheckForUpdatesL()
+void CMapView::CheckForUpdatesL(TBool aShowDlgOnlyIfUpdateFound)
 	{
 	delete iUpdChecker; // delete previous instance
+	
+	iSupressNoUpdatesMsg = aShowDlgOnlyIfUpdateFound;
 	
 	iUpdChecker = CUpdateChecker::NewL(this);
 	iUpdChecker->LoadDataL();
@@ -995,7 +997,7 @@ void CMapView::CheckForUpdatesL()
 
 void CMapView::HandleCheckUpdatesL()
 	{
-	CheckForUpdatesL();
+	CheckForUpdatesL(EFalse);
 	}
 
 void CMapView::OnUpdateCheckSuccessL(const TVersionEx& aLatestVersion, const /*TTime&*/ TDesC& aDateTime, 
@@ -1051,10 +1053,13 @@ void CMapView::OnUpdateCheckSuccessL(const TVersionEx& aLatestVersion, const /*T
 		}
 	else
 		{
-		HBufC* msg = iEikonEnv->AllocReadResourceLC(R_NO_UPDATES);	
-		CAknInformationNote* note = new (ELeave) CAknInformationNote;
-		note->ExecuteLD(*msg);
-		CleanupStack::PopAndDestroy(msg);
+		if (not iSupressNoUpdatesMsg)
+			{
+			HBufC* msg = iEikonEnv->AllocReadResourceLC(R_NO_UPDATES);	
+			CAknInformationNote* note = new (ELeave) CAknInformationNote;
+			note->ExecuteLD(*msg);
+			CleanupStack::PopAndDestroy(msg);
+			}
 		}
 	}
 

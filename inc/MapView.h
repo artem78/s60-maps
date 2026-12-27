@@ -102,7 +102,7 @@ private:
 			{ return KSetTileProviderCommandBaseId + aIdx; };
 	inline static TTileProviderIdx CommandIdToTileProviderIdx(TInt aCommandId)
 			{ return TTileProviderIdx(aCommandId - KSetTileProviderCommandBaseId); };
-	void CheckForUpdatesL();
+	void CheckForUpdatesL(TBool aShowDlgOnlyIfUpdateFound);
 	
 	// Command handlers
 	void HandleFindMeL();
@@ -140,7 +140,8 @@ private:
 	CSearch* iSearch;
 	CUpdateChecker* iUpdChecker; // "lazy" initialization
 	CRouting* iRouting;
-	CElevation* iElevation;	
+	CElevation* iElevation;
+	TBool iSupressNoUpdatesMsg; // used to supress "No updates!" message just after program start
 
 	};
 
