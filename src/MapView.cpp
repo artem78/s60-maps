@@ -80,6 +80,9 @@ void CMapView::ConstructL()
 	iRouting = CRouting::NewL(this);
 	
 	iElevation = CElevation::NewL(this);
+	
+	// Auto check for updates when program starts
+	CheckForUpdatesL();
 	}
 
 TUid CMapView::Id() const
@@ -982,12 +985,17 @@ void CMapView::HandleShowControlsDlgL()
 	CleanupStack::PopAndDestroy(2, title);
 	}
 
-void CMapView::HandleCheckUpdatesL()
+void CMapView::CheckForUpdatesL()
 	{
 	delete iUpdChecker; // delete previous instance
 	
 	iUpdChecker = CUpdateChecker::NewL(this);
 	iUpdChecker->LoadDataL();
+	}
+
+void CMapView::HandleCheckUpdatesL()
+	{
+	CheckForUpdatesL();
 	}
 
 void CMapView::OnUpdateCheckSuccessL(const TVersionEx& aLatestVersion, const /*TTime&*/ TDesC& aDateTime, 

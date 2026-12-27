@@ -102,6 +102,7 @@ private:
 			{ return KSetTileProviderCommandBaseId + aIdx; };
 	inline static TTileProviderIdx CommandIdToTileProviderIdx(TInt aCommandId)
 			{ return TTileProviderIdx(aCommandId - KSetTileProviderCommandBaseId); };
+	void CheckForUpdatesL();
 	
 	// Command handlers
 	void HandleFindMeL();
