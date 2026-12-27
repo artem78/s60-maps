@@ -100,12 +100,12 @@ enum TTileProviderIdx {
 
 enum TUpdateAutoCheckInterval
 	{
-	EAutoUpdateDisabled,
-	EAutoUpdateEveryTime,
-	EAutoUpdateDaily,
-	EAutoUpdateEvery3Days,
-	EAutoUpdateWeekly,
-	EAutoUpdateMonthly
+	EAutoUpdateDisabled		= -1,
+	EAutoUpdateEveryTime	= 0,
+	EAutoUpdateDaily		= 1,
+	EAutoUpdateEvery3Days	= 3,
+	EAutoUpdateWeekly		= 7,
+	EAutoUpdateMonthly		= 30
 	};
 
 #endif // __S60MAPS_HRH__
