@@ -580,6 +580,7 @@ void CMapView::HandleShowDataLicencesL()
 	HBufC* layerFmt = iEikonEnv->AllocReadResourceLC(R_LAYER_FMT);
 	HBufC* searchApi = iEikonEnv->AllocReadResourceLC(R_SEARCH_API);
 	HBufC* routingApi = iEikonEnv->AllocReadResourceLC(R_ROUTING_API);
+	HBufC* elevationApi = iEikonEnv->AllocReadResourceLC(R_ELEVATION_API);
 	
 	_LIT(KCopyrightLineFmt, "%S \u2014 (c) %S\r\n<AknMessageQuery Link>%S</AknMessageQuery Link>");
 	
@@ -618,6 +619,13 @@ void CMapView::HandleShowDataLicencesL()
 	lines->AppendL(line);
 	
 	
+	// Elevation
+	_LIT(KOpenEle, "Open-Elevation");
+	_LIT(KOpenEleUrl, "https://open-elevation.com/");
+	line.Format(KCopyrightLineFmt, &(*elevationApi), &KOpenEle, &KOpenEleUrl);
+	lines->AppendL(line);
+	
+	
 	RBuf msg;
 	msg.CreateL(8 * 1024); // should be enough
 	msg.CleanupClosePushL();
@@ -646,7 +654,7 @@ void CMapView::HandleShowDataLicencesL()
 	dlg->RunLD();
 	
 
-	CleanupStack::PopAndDestroy(7, dataLicences);
+	CleanupStack::PopAndDestroy(8, dataLicences);
 	}
 	
 void CMapView::HandleToggleLandmarksVisibility()

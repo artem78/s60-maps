@@ -146,3 +146,4 @@
 // #define qtn_elevation "Terrain elevation"
 #define qtn_elevation "Elevation"
 #define qtn_get_elevation_failed "Elevation retrieving failed!"
+#define qtn_elevation_api "Elevation API"

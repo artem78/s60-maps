@@ -663,6 +663,7 @@ RESOURCE TBUF r_less_than_a_minute { buf=qtn_less_than_a_minute; }
 //RESOURCE TBUF r_tile_providers_title { buf=qtn_tile_providers_title; }
 RESOURCE TBUF r_elevation { buf=qtn_elevation; }
 RESOURCE TBUF r_get_elevation_failed { buf=qtn_get_elevation_failed; }
+RESOURCE TBUF r_elevation_api { buf=qtn_elevation_api; }
 
 
 // Language names

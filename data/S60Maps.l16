@@ -144,3 +144,4 @@ CHARACTER_SET UTF8
 // #define qtn_elevation "Высота поверхности"
 #define qtn_elevation "Высота местности"
 #define qtn_get_elevation_failed "Ошибка получения высоты!"
+#define qtn_elevation_api "API определения высоты местности"
