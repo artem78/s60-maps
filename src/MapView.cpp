@@ -1159,3 +1159,11 @@ void CMapView::OnElevationFailedL(TInt /*aError*/)
 	note->ExecuteLD(*msg);
 	CleanupStack::PopAndDestroy(msg);
 	}
+
+void CMapView::OnElevationNoDataL()
+	{
+	HBufC* msg = iEikonEnv->AllocReadResourceLC(/*R_NO_DATA*/ R_NO_RESULTS);
+	CAknErrorNote* note = new (ELeave) CAknErrorNote;
+	note->ExecuteLD(*msg);
+	CleanupStack::PopAndDestroy(msg);
+	}

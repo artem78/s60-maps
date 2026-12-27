@@ -75,6 +75,7 @@ private:
 private:
 	virtual void OnElevationSuccessL(const TElevationResult& aRes);
 	virtual void OnElevationFailedL(TInt aError);
+	virtual void OnElevationNoDataL();
 	
 	
 	// Custom properties and methods

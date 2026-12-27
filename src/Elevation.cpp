@@ -88,7 +88,7 @@ void CElevation::ProcessApiResponseL()
 	_LIT(KLatPath, "[results][0][latitude]");
 	_LIT(KLonPath, "[results][0][longitude]");
 	_LIT(KElePath, "[results][0][elevation]");
-	//_LIT(KDsPath,  "[results][0][dataset]");
+	_LIT(KDsPath,  "[results][0][dataset]");
 
 	TElevationResult result;
 	
@@ -98,9 +98,19 @@ void CElevation::ProcessApiResponseL()
 	result.iCoord.SetCoordinate(lat, lon);
 	
 	parser->GetParameterValueL(KElePath, result.iEleInMeters);
-	// ... parse dataset ...
 	
-	iObserver->OnElevationSuccessL(result);
+	TBuf<16> dsBuf;
+	dsBuf.Zero();
+	parser->GetParameterValueL(KDsPath, dsBuf);
+	// if (parser->IsParameterNullValue(KDsPath))
+	if (!dsBuf.Length()) // "dataset" in json == null
+		{
+		iObserver->OnElevationNoDataL();
+		}
+	else
+		{
+		iObserver->OnElevationSuccessL(result);
+		}
 	
 	CleanupStack::PopAndDestroy(2, parser);
 	}

@@ -90,6 +90,7 @@ class MElevationObserver
 protected:
 	virtual void OnElevationSuccessL(const TElevationResult& aRes) = 0;
 	virtual void OnElevationFailedL(TInt aError) = 0;
+	virtual void OnElevationNoDataL() = 0;
 	
 	friend class CElevation;
 	};
