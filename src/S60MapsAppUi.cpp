@@ -526,17 +526,19 @@ void CS60MapsAppUi::InternalizeL(RReadStream& aStream)
 	this->Settings()->iLastUpdateCheck.FormatL(buf,KDTFmt);
 	DEBUG(_L("last update check=%S"), &buf);
 #endif
-	if (iSettings->iUpdateAutoCheckInterval != EAutoUpdateDisabled)
+	switch (iSettings->iUpdateAutoCheckInterval)
 		{
-		if (iSettings->iUpdateAutoCheckInterval == EAutoUpdateEveryTime)
-			{
+		case EAutoUpdateDisabled:
+			break;
+		
+		case EAutoUpdateEveryTime:
 			iMapView->CheckForUpdatesL(ETrue);
-			}
-		else
+			break;
+		
+		default:
 			{
 			TInt days = static_cast<TInt>(iSettings->iUpdateAutoCheckInterval);
 			
-			//TTime nextUpdateAfter = iSettings->iLastUpdateCheck + TTimeIntervalDays(days);
 			TDateTime nextUpdateAfter = (iSettings->iLastUpdateCheck + TTimeIntervalDays(days)).DateTime();
 			nextUpdateAfter.SetHour(0);
 			nextUpdateAfter.SetMinute(0);
@@ -564,8 +566,11 @@ void CS60MapsAppUi::InternalizeL(RReadStream& aStream)
 				{
 				iMapView->CheckForUpdatesL(ETrue);
 				}
+
+			break;
 			}
 		}
+	
 	
 	DEBUG(_L("Settings reading ended"));
 	}
