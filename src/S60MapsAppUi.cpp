@@ -538,6 +538,7 @@ void CS60MapsAppUi::InternalizeL(RReadStream& aStream)
 		default:
 			{
 			TInt days = static_cast<TInt>(iSettings->iUpdateAutoCheckInterval);
+			DEBUG(_L("days=%d"), days);
 			
 			TDateTime nextUpdateAfter = (iSettings->iLastUpdateCheck + TTimeIntervalDays(days)).DateTime();
 			nextUpdateAfter.SetHour(0);
