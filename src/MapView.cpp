@@ -80,9 +80,6 @@ void CMapView::ConstructL()
 	iRouting = CRouting::NewL(this);
 	
 	iElevation = CElevation::NewL(this);
-	
-	// Auto check for updates when program starts
-	CheckForUpdatesL(ETrue);
 	}
 
 TUid CMapView::Id() const
@@ -990,6 +987,8 @@ void CMapView::CheckForUpdatesL(TBool aShowDlgOnlyIfUpdateFound)
 	delete iUpdChecker; // delete previous instance
 	
 	iSupressNoUpdatesMsg = aShowDlgOnlyIfUpdateFound;
+	CS60MapsAppUi* appUi = static_cast<CS60MapsAppUi*>(AppUi());
+	appUi->Settings()->iLastUpdateCheck.HomeTime();
 	
 	iUpdChecker = CUpdateChecker::NewL(this);
 	iUpdChecker->LoadDataL();

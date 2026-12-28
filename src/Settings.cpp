@@ -57,6 +57,7 @@ CSettings::CSettings() :
 		iRouteProfile(ECar),
 		iUpdateAutoCheckInterval(EAutoUpdateWeekly)
 	{
+	//iLastUpdateCheck.HomeTime();
 	}
 
 //CSettings::~CSettings()
