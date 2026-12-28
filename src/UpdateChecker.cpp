@@ -50,6 +50,7 @@ void CUpdateChecker::ConstructL()
 
 void CUpdateChecker::LoadDataL()
 	{
+	DEBUG(_L("Checking for updates"));
 	_LIT8(KApiEndpointUrl, "https://api.github.com/repos/artem78/s60-maps/releases/latest");
 	iHttpClient->GetL(KApiEndpointUrl);
 	}
