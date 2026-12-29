@@ -526,13 +526,14 @@ void CS60MapsAppUi::InternalizeL(RReadStream& aStream)
 	this->Settings()->iLastUpdateCheck.FormatL(buf,KDTFmt);
 	DEBUG(_L("last update check=%S"), &buf);
 #endif
+	TBool doCheckForUpdate = EFalse;
 	switch (iSettings->iUpdateAutoCheckInterval)
 		{
 		case EAutoUpdateDisabled:
 			break;
 		
 		case EAutoUpdateEveryTime:
-			iMapView->CheckForUpdatesL(ETrue);
+			doCheckForUpdate = ETrue;
 			break;
 		
 		default:
@@ -565,11 +566,16 @@ void CS60MapsAppUi::InternalizeL(RReadStream& aStream)
 			
 			if (now >= nextUpdateAfter)
 				{
-				iMapView->CheckForUpdatesL(ETrue);
+				doCheckForUpdate = ETrue;
 				}
 
 			break;
 			}
+		}
+	DEBUG(_L("doCheckForUpdate=%d"), doCheckForUpdate);
+	if (doCheckForUpdate)
+		{
+		iMapView->CheckForUpdatesL(ETrue);
 		}
 	
 	
