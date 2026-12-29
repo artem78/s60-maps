@@ -520,12 +520,6 @@ void CS60MapsAppUi::InternalizeL(RReadStream& aStream)
 		}
 	
 	// Auto check for updates on startup
-#ifdef _DEBUG
-	TBuf<32> buf;
-	_LIT(KDTFmt, "%F%D/%M/%Y %H:%T");
-	this->Settings()->iLastUpdateCheck.FormatL(buf,KDTFmt);
-	DEBUG(_L("last update check=%S"), &buf);
-#endif
 	TBool doCheckForUpdate = EFalse;
 	switch (iSettings->iUpdateAutoCheckInterval)
 		{
@@ -540,6 +534,13 @@ void CS60MapsAppUi::InternalizeL(RReadStream& aStream)
 			{
 			TInt days = static_cast<TInt>(iSettings->iUpdateAutoCheckInterval);
 			DEBUG(_L("days=%d"), days);
+			
+#ifdef _DEBUG
+			TBuf<32> buf;
+			_LIT(KDTFmt, "%F%D/%M/%Y %H:%T");
+			this->Settings()->iLastUpdateCheck.FormatL(buf,KDTFmt);
+			DEBUG(_L("last update check=%S"), &buf);
+#endif
 			
 			TDateTime nextUpdateAfter = (iSettings->iLastUpdateCheck + TTimeIntervalDays(days)).DateTime();
 			nextUpdateAfter.SetHour(0);
