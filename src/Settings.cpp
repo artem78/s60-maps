@@ -57,7 +57,7 @@ CSettings::CSettings() :
 		iRouteProfile(ECar),
 		iAutoCheckUpdate(EAutoCheckUpdateWeekly)
 	{
-	//iLastUpdateCheck.HomeTime();
+	iLastUpdateCheck.HomeTime(); // delay first auto check for update (+1 week by defaut) (possible to comment this line)
 	}
 
 //CSettings::~CSettings()
