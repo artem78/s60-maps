@@ -98,14 +98,14 @@ enum TTileProviderIdx {
 //const TInt KLastTileProviderIdx = EFirstUnusedIdx - 1;
 #define KLastTileProviderIdx EFirstUnusedIdx - 1
 
-enum TUpdateAutoCheckInterval
+enum TAutoCheckUpdateInterval
 	{
-	EAutoUpdateDisabled		= -1,
-	EAutoUpdateEveryTime	= 0,
-	EAutoUpdateDaily		= 1,
-	EAutoUpdateEvery3Days	= 3,
-	EAutoUpdateWeekly		= 7,
-	EAutoUpdateMonthly		= 30
+	EAutoCheckUpdateDisabled	= -1,
+	EAutoCheckUpdateEveryTime	= 0,
+	EAutoCheckUpdateDaily		= 1,
+	EAutoCheckUpdateEvery3Days	= 3,
+	EAutoCheckUpdateWeekly		= 7,
+	EAutoCheckUpdateMonthly		= 30
 	};
 
 #endif // __S60MAPS_HRH__

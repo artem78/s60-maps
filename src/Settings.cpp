@@ -55,7 +55,7 @@ CSettings::CSettings() :
 		iUseDiskCache(ETrue),
 		iPositioningEnabled(ETrue),
 		iRouteProfile(ECar),
-		iUpdateAutoCheckInterval(EAutoUpdateWeekly)
+		iAutoCheckUpdate(EAutoCheckUpdateWeekly)
 	{
 	//iLastUpdateCheck.HomeTime();
 	}
@@ -153,7 +153,7 @@ void CSettings::DoExternalizeL(RWriteStream& aStream) const
 	aStream << static_cast<TInt8>(iRouteProfile);
 	
 	// Added in version X.XX
-	aStream << static_cast<TInt8>(iUpdateAutoCheckInterval);
+	aStream << static_cast<TInt8>(iAutoCheckUpdate);
 	aStream << iLastUpdateCheck.Int64();
 	
 	// ... place new parameters here ...
@@ -262,7 +262,7 @@ void CSettings::DoInternalizeL(RReadStream& aStream, TBool aLegacy, TUint16 aDat
 	
 	// Added in version X.XX
 	aStream >> int8Val;
-	iUpdateAutoCheckInterval = static_cast<TUpdateAutoCheckInterval>(int8Val);
+	iAutoCheckUpdate = static_cast<TAutoCheckUpdateInterval>(int8Val);
 	aStream >> int64Val;
 	iLastUpdateCheck = TTime(int64Val);
 	

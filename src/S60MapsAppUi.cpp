@@ -521,18 +521,18 @@ void CS60MapsAppUi::InternalizeL(RReadStream& aStream)
 	
 	// Auto check for updates on startup
 	TBool doCheckForUpdate = EFalse;
-	switch (iSettings->iUpdateAutoCheckInterval)
+	switch (iSettings->iAutoCheckUpdate)
 		{
-		case EAutoUpdateDisabled:
+		case EAutoCheckUpdateDisabled:
 			break;
 		
-		case EAutoUpdateEveryTime:
+		case EAutoCheckUpdateEveryTime:
 			doCheckForUpdate = ETrue;
 			break;
 		
 		default:
 			{
-			TInt days = static_cast<TInt>(iSettings->iUpdateAutoCheckInterval);
+			TInt days = static_cast<TInt>(iSettings->iAutoCheckUpdate);
 			DEBUG(_L("days=%d"), days);
 			
 #ifdef _DEBUG

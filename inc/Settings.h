@@ -19,7 +19,7 @@
 #include <s32strm.h>
 #include "Map.h"
 #include "Routing.h" // for TRouteProfile
-#include "S60Maps.hrh" // for TUpdateAutoCheckInterval
+#include "S60Maps.hrh" // for TAutoCheckUpdateInterval
 
 // Types
 
@@ -96,7 +96,7 @@ public:
 	TBytesCount iTotalBytesRecieved;
 	TBytesCount iTotalBytesSent;
 	TRouteProfile iRouteProfile;
-	TUpdateAutoCheckInterval iUpdateAutoCheckInterval;
+	TAutoCheckUpdateInterval iAutoCheckUpdate;
 	TTime iLastUpdateCheck;
 	
 public:
