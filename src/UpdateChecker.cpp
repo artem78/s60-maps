@@ -48,10 +48,23 @@ void CUpdateChecker::ConstructL()
 	iHttpClient = CHTTPClient2::NewL(this, appUi->iSockServ, appUi->iConn);
 	}
 
-void CUpdateChecker::LoadDataL()
+void CUpdateChecker::LoadDataL(TBool aAutoCheck)
 	{
+	DEBUG(_L("Checking for updates"));
 	_LIT8(KApiEndpointUrl, "https://api.github.com/repos/artem78/s60-maps/releases/latest");
-	iHttpClient->GetL(KApiEndpointUrl);
+	_LIT8(KAutoCheckParam, "?__autocheck");
+	
+	iAutoCheck = aAutoCheck;
+	
+	RBuf8 url;
+	url.CreateL(KApiEndpointUrl, KApiEndpointUrl().Length() + KAutoCheckParam().Length() + 10);
+	CleanupClosePushL(url);
+	
+	if (aAutoCheck)	url.Append(KAutoCheckParam); // actually this arg do nothing
+	
+	iHttpClient->GetL(url);
+	
+	CleanupStack::PopAndDestroy(&url);
 	}
 
 void CUpdateChecker::OnHTTPResponseDataChunkRecieved(const RHTTPTransaction /*aTransaction*/,
@@ -83,7 +96,7 @@ void CUpdateChecker::OnHTTPError(TInt /*aError*/, const RHTTPTransaction /*aTran
 	delete iResponseBuff;
 	iResponseBuff = NULL;
 	
-	iObserver->OnUpdateCheckFailedL();
+	iObserver->OnUpdateCheckFailedL(iAutoCheck);
 	}
 
 void CUpdateChecker::OnHTTPHeadersRecieved(const RHTTPTransaction /*aTransaction*/)
@@ -182,13 +195,13 @@ void CUpdateChecker::ProcessResponseL()
 		CleanupClosePushL(urlProxified);
 		urlProxified.Copy(*urlProxified8);
 		
-		iObserver->OnUpdateCheckSuccessL(ver, dt, descr, urlProxified);
+		iObserver->OnUpdateCheckSuccessL(ver, dt, descr, urlProxified, iAutoCheck);
 		
 		CleanupStack::PopAndDestroy(3, &url8);
 		}
 	else
 		{
-		iObserver->OnUpdateCheckSuccessL(ver, dt, descr, downloadUrl);
+		iObserver->OnUpdateCheckSuccessL(ver, dt, descr, downloadUrl, iAutoCheck);
 		}
 	
 	CleanupStack::PopAndDestroy(4, parser);

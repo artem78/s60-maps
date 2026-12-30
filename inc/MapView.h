@@ -63,8 +63,8 @@ private:
 	// From MUpdateCheckerObserver
 private:
 	virtual void OnUpdateCheckSuccessL(const TVersionEx& aVersion, const /*TTime&*/ TDesC& aDateTime, 
-			const TDesC& aDescription, const TDesC& aDownloadUrl);
-	virtual void OnUpdateCheckFailedL();
+			const TDesC& aDescription, const TDesC& aDownloadUrl, TBool aAutoCheck);
+	virtual void OnUpdateCheckFailedL(TBool aAutoCheck);
 	
 	// From MRoutingObserver
 private:
@@ -102,6 +102,12 @@ private:
 			{ return KSetTileProviderCommandBaseId + aIdx; };
 	inline static TTileProviderIdx CommandIdToTileProviderIdx(TInt aCommandId)
 			{ return TTileProviderIdx(aCommandId - KSetTileProviderCommandBaseId); };
+public:
+	/*
+	 * @param	aAutoCheck - used to supress "No updates!" message just after program start
+	 */
+	void CheckForUpdatesL(TBool aAutoCheck); // todo move to appui ???
+private:
 	
 	// Command handlers
 	void HandleFindMeL();
@@ -139,7 +145,7 @@ private:
 	CSearch* iSearch;
 	CUpdateChecker* iUpdChecker; // "lazy" initialization
 	CRouting* iRouting;
-	CElevation* iElevation;	
+	CElevation* iElevation;
 
 	};
 
