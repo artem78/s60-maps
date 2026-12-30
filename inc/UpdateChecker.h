@@ -75,11 +75,13 @@ private:
 	CHTTPClient2* iHttpClient;
 	HBufC8* iResponseBuff;
 	MUpdateCheckerObserver* iObserver; // NOT owned
+	TBool iAutoCheck; /* Indicates if update check requested manually or automatically.
+			Almost no effect, just simply passed to callbacks. */
 	
 	void ProcessResponseL();
 	
 public:
-	void LoadDataL();
+	void LoadDataL(TBool aAutoCheck);
 
 	};
 
@@ -87,8 +89,8 @@ class MUpdateCheckerObserver
 	{
 protected:
 	virtual void OnUpdateCheckSuccessL(const TVersionEx& aVersion, const /*TTime&*/ TDesC& aDateTime, 
-			const TDesC& aDescription, const TDesC& aDownloadUrl) = 0;
-	virtual void OnUpdateCheckFailedL() = 0;
+			const TDesC& aDescription, const TDesC& aDownloadUrl, TBool aAutoCheck) = 0;
+	virtual void OnUpdateCheckFailedL(TBool aAutoCheck) = 0;
 	
 	friend class CUpdateChecker;
 	};

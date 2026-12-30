@@ -63,8 +63,8 @@ private:
 	// From MUpdateCheckerObserver
 private:
 	virtual void OnUpdateCheckSuccessL(const TVersionEx& aVersion, const /*TTime&*/ TDesC& aDateTime, 
-			const TDesC& aDescription, const TDesC& aDownloadUrl);
-	virtual void OnUpdateCheckFailedL();
+			const TDesC& aDescription, const TDesC& aDownloadUrl, TBool aAutoCheck);
+	virtual void OnUpdateCheckFailedL(TBool aAutoCheck);
 	
 	// From MRoutingObserver
 private:
@@ -143,7 +143,6 @@ private:
 	CUpdateChecker* iUpdChecker; // "lazy" initialization
 	CRouting* iRouting;
 	CElevation* iElevation;
-	TBool iSupressNoUpdatesMsg; // used to supress "No updates!" message just after program start
 
 	};
 

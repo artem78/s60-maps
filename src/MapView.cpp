@@ -982,16 +982,15 @@ void CMapView::HandleShowControlsDlgL()
 	CleanupStack::PopAndDestroy(2, title);
 	}
 
-void CMapView::CheckForUpdatesL(TBool aShowDlgOnlyIfUpdateFound)
+void CMapView::CheckForUpdatesL(TBool aAutoCheck)
 	{
 	delete iUpdChecker; // delete previous instance
 	
-	iSupressNoUpdatesMsg = aShowDlgOnlyIfUpdateFound;
 	CS60MapsAppUi* appUi = static_cast<CS60MapsAppUi*>(AppUi());
 	appUi->Settings()->iLastUpdateCheck.HomeTime();
 	
 	iUpdChecker = CUpdateChecker::NewL(this);
-	iUpdChecker->LoadDataL();
+	iUpdChecker->LoadDataL(aAutoCheck);
 	}
 
 void CMapView::HandleCheckUpdatesL()
@@ -1000,7 +999,7 @@ void CMapView::HandleCheckUpdatesL()
 	}
 
 void CMapView::OnUpdateCheckSuccessL(const TVersionEx& aLatestVersion, const /*TTime&*/ TDesC& aDateTime, 
-		const TDesC& aDescription, const TDesC& aDownloadUrl)
+		const TDesC& aDescription, const TDesC& aDownloadUrl, TBool aAutoCheck)
 	{
 	TBool isUpdateAvailable = aLatestVersion > static_cast<TVersionEx>(KProgramVersion);
 	
@@ -1052,7 +1051,7 @@ void CMapView::OnUpdateCheckSuccessL(const TVersionEx& aLatestVersion, const /*T
 		}
 	else
 		{
-		if (not iSupressNoUpdatesMsg)
+		if (not aAutoCheck)
 			{
 			HBufC* msg = iEikonEnv->AllocReadResourceLC(R_NO_UPDATES);	
 			CAknInformationNote* note = new (ELeave) CAknInformationNote;
@@ -1062,7 +1061,7 @@ void CMapView::OnUpdateCheckSuccessL(const TVersionEx& aLatestVersion, const /*T
 		}
 	}
 
-void CMapView::OnUpdateCheckFailedL()
+void CMapView::OnUpdateCheckFailedL(TBool /*aAutoCheck*/)
 	{
 	HBufC* msg = iEikonEnv->AllocReadResourceLC(R_UPDATE_CHECK_FAILED);
 	CAknErrorNote* note = new (ELeave) CAknErrorNote;
