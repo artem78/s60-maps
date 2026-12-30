@@ -18,8 +18,7 @@
 #define qtn_tiles_cache_stats "Statistiche cache mappa"
 #define qtn_reset_tiles_cache "Svuota cache mappa"
 #define qtn_confirm_reset_tiles_cache_dialog_text "Questa azione eliminerà tutta la cache delle mappe. Vuoi procedere?"
-#define qtn_about_dialog_title "Info"
-#define qtn_about_dialog_text "S60Maps Versione %S\nBuild: %S\nGit: %S\nAutore: %S\nSito web: %S\nGrazie a: %S e agli altri"
+#define qtn_about_dialog_text "Versione: %S\nBuild: %S\nGit: %S\nAutore: %S\nSito web: %S\nGrazie a: %S e agli altri"
 #define qtn_confirm_exit_dialog_text "Vuoi uscire?"
 #define qtn_done "Fatto!"
 #define qtn_stats_line "%S: %d file, %S"
@@ -140,3 +139,16 @@
 #define qtn_details "Details"
 #define qtn_route_details_fmt "Distance: %S\nTime: %S"
 #define qtn_less_than_a_minute "< 1 min"
+
+// Added in version X.XX
+
+#define qtn_reverse_route "Reverse"
+#define qtn_elevation "Elevation"
+#define qtn_get_elevation_failed "Elevation retrieving failed!"
+#define qtn_elevation_api "Elevation API"
+#define qtn_check_updates_at_startup "Check updates at startup"
+#define qtn_every_time "Every time"
+#define qtn_every_day "Once a day"
+#define qtn_every_3_days "Every 3 days"
+#define qtn_weekly "Once a week"
+#define qtn_monthly "Once a month"

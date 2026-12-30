@@ -519,6 +519,67 @@ void CS60MapsAppUi::InternalizeL(RReadStream& aStream)
 		iSettings->iSignalIndicatorType = CSettings::ESignalIndicatorGeneralType;
 		}
 	
+	// Auto check for updates on startup
+	TBool doCheckForUpdate = EFalse;
+	switch (iSettings->iAutoCheckUpdate)
+		{
+		case EAutoCheckUpdateDisabled:
+			break;
+		
+		case EAutoCheckUpdateEveryTime:
+			doCheckForUpdate = ETrue;
+			break;
+		
+		default:
+			{
+			TInt days = static_cast<TInt>(iSettings->iAutoCheckUpdate);
+			DEBUG(_L("days=%d"), days);
+			
+#ifdef _DEBUG
+			TBuf<32> buf;
+			_LIT(KDTFmt, "%F%D/%M/%Y %H:%T");
+			this->Settings()->iLastUpdateCheck.FormatL(buf,KDTFmt);
+			DEBUG(_L("last update check=%S"), &buf);
+#endif
+			
+			TDateTime nextUpdateAfter = (iSettings->iLastUpdateCheck + TTimeIntervalDays(days)).DateTime();
+			nextUpdateAfter.SetHour(0);
+			nextUpdateAfter.SetMinute(0);
+			nextUpdateAfter.SetSecond(0);
+			nextUpdateAfter.SetMicroSecond(0);
+			
+#ifdef _DEBUG
+			//TBuf<32> buf;
+			//_LIT(KDTFmt, "%F%D/%M/%Y %H:%T");
+			TTime(nextUpdateAfter).FormatL(buf,KDTFmt);
+			DEBUG(_L("nextUpdateAfter=%S"), &buf);
+#endif
+			
+			TTime now;
+			now.HomeTime();
+			
+#ifdef _DEBUG
+			//TBuf<32> buf;
+			//_LIT(KDTFmt, "%F%D/%M/%Y %H:%T");
+			TTime(now).FormatL(buf,KDTFmt);
+			DEBUG(_L("now=%S"), &buf);
+#endif
+			
+			if (now >= nextUpdateAfter)
+				{
+				doCheckForUpdate = ETrue;
+				}
+
+			break;
+			}
+		}
+	DEBUG(_L("doCheckForUpdate=%d"), doCheckForUpdate);
+	if (doCheckForUpdate)
+		{
+		iMapView->CheckForUpdatesL(ETrue);
+		}
+	
+	
 	DEBUG(_L("Settings reading ended"));
 	}
 

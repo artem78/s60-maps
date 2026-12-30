@@ -113,6 +113,19 @@ public:
 	
 	static void MetersToDesL(/*TReal*/ TInt aDistance, TDes& aDes);
 	static void SecondsToDesL(/*TReal*/ TInt aSeconds, TDes& aDes);
+	
+	/*
+	 * Represents TCoordinate as descriptor with format <LAT>,<LON> or <LON>,<LAT> (depending on aOrderLonThenLat)
+	 * LAT and LON always separated with ",". Float values always has "." as decimal separator.
+	 * Example: 123.456789,-98.765432
+	 * 
+	 * 32 bytes for out buffer size should be enought.
+	 * 
+	 * @param	aOrderLonThenLat - change LAT/LON order
+	 * @param	aPrecision - count of digits in number after decimal separator
+	 */
+	static void CoordToDes8(const TCoordinate& aCoord, TDes8& aDes, TBool aOrderLonThenLat = ETrue,
+			TInt aPrecision = 6);
 	};
 
 

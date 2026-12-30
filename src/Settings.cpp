@@ -54,8 +54,10 @@ CSettings::CSettings() :
 		iHttpsProxyUrl(KDefaultHttpsProxyUrl),
 		iUseDiskCache(ETrue),
 		iPositioningEnabled(ETrue),
-		iRouteProfile(ECar)
+		iRouteProfile(ECar),
+		iAutoCheckUpdate(EAutoCheckUpdateWeekly)
 	{
+	iLastUpdateCheck.HomeTime(); // delay first auto check for update (+1 week by defaut) (possible to comment this line)
 	}
 
 //CSettings::~CSettings()
@@ -150,9 +152,13 @@ void CSettings::DoExternalizeL(RWriteStream& aStream) const
 	// Added in version 1.25
 	aStream << static_cast<TInt8>(iRouteProfile);
 	
+	// Added in version X.XX
+	aStream << static_cast<TInt8>(iAutoCheckUpdate);
+	aStream << iLastUpdateCheck.Int64();
+	
 	// ... place new parameters here ...
 	
-	/* Do not forget to increment KConfigFileVersion value
+	/* Note: Do not forget to increment KConfigFileVersion value
 	   in inc/Defs.h after new setting was added !!! */
 	}
 
@@ -201,6 +207,7 @@ void CSettings::DoInternalizeL(RReadStream& aStream, TBool aLegacy, TUint16 aDat
 	
 	TCardinality zoom, language;
 	TInt8 int8Val;
+	TInt64 int64Val;
 	
 	aStream >> iLat;
 	aStream >> iLon;
@@ -252,6 +259,14 @@ void CSettings::DoInternalizeL(RReadStream& aStream, TBool aLegacy, TUint16 aDat
 	iRouteProfile = static_cast<TRouteProfile>(int8Val);
 	
 	if (aConfigFileVersion <= 16) return;
+	
+	// Added in version X.XX
+	aStream >> int8Val;
+	iAutoCheckUpdate = static_cast<TAutoCheckUpdateInterval>(int8Val);
+	aStream >> int64Val;
+	iLastUpdateCheck = TTime(int64Val);
+	
+	if (aConfigFileVersion <= 17) return;
 	
 	// ... place new parameters here ...
 	

@@ -109,6 +109,21 @@ void CRouting::OnRouteDetailsRecieved(const TRouteDetails& aRtDetails)
 	return iTrack and iTrack->Count() > 0;
 	}
 
+void CRouting::Reverse()
+	{
+	if (not(HasSource() and HasDestination()))
+		{
+		return;
+		}
+	
+	// swap
+	TCoordinate coord1, coord2;
+	Source(coord1);
+	Destination(coord2);
+	SetSource(coord2);
+	SetDestination(coord1);
+	}
+
 
 // CTrack
 
@@ -180,13 +195,16 @@ COrsRoutingApi::~COrsRoutingApi()
 
 void COrsRoutingApi::SendRequestL(const TCoordinate& aSrcCoord, const TCoordinate& aDstCoord, TRouteProfile aProfile)
 	{
+	// Sample request:
+	//	https://api.heigit.org/openrouteservice/v2/directions/driving-car?api_key=PLACE_YOUR_KEY_HERE&start=-0.077934,51.489293&end=-0.070210,51.483414
+	
 	TBuf8<32> srcDes, dstDes;
 	
-	CoordToDes8(aSrcCoord, srcDes);
+	MiscUtils::CoordToDes8(aSrcCoord, srcDes);
 	HBufC8* encodedSrc = EscapeUtils::EscapeEncodeL(srcDes, EscapeUtils::EEscapeUrlEncoded);
 	CleanupStack::PushL(encodedSrc);
 	
-	CoordToDes8(aDstCoord, dstDes);
+	MiscUtils::CoordToDes8(aDstCoord, dstDes);
 	HBufC8* encodedDst = EscapeUtils::EscapeEncodeL(dstDes, EscapeUtils::EEscapeUrlEncoded);
 	CleanupStack::PushL(encodedDst);
 	
@@ -233,20 +251,6 @@ void COrsRoutingApi::SendRequestL(const TCoordinate& aSrcCoord, const TCoordinat
 	iHttpClient->GetL(apiUrl);
 	
 	CleanupStack::PopAndDestroy(4, encodedSrc);
-	}
-
-void COrsRoutingApi::CoordToDes8(const TCoordinate& aCoord, TDes8& aDes, TInt aPrecision)
-	{
-	TRealFormat realFmt;
-	realFmt.iType = KRealFormatFixed;
-	realFmt.iPlaces = /*6*/ aPrecision;
-	realFmt.iPoint = '.';
-	realFmt.iTriLen = 0;
-	
-	aDes.Zero();
-	aDes.Num(aCoord.Longitude(), realFmt);
-	aDes.Append(',');
-	aDes.AppendNum(aCoord.Latitude(), realFmt);
 	}
 
 void COrsRoutingApi::OnHTTPResponseDataChunkRecieved(const RHTTPTransaction aTransaction,

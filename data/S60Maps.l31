@@ -18,8 +18,7 @@ CHARACTER_SET UTF8
 #define qtn_tiles_cache_stats "地图缓存数据统计"
 #define qtn_reset_tiles_cache "清除地图缓存数据"
 #define qtn_confirm_reset_tiles_cache_dialog_text "该操作将删除所有地图缓存数据. 确定要继续吗?"
-#define qtn_about_dialog_title "关于"
-#define qtn_about_dialog_text "S60Maps v%S\n构建时间: %S\nGit: %S\n作者: %S\n网站: %S\n鸣谢: %S 及其他人士"
+#define qtn_about_dialog_text "Version: %S\n构建时间: %S\nGit: %S\n作者: %S\n网站: %S\n鸣谢: %S 及其他人士"
 #define qtn_confirm_exit_dialog_text "确定要退出吗?"
 #define qtn_done "完成!"
 #define qtn_stats_line "%S: %d 个文件, %S"
@@ -140,3 +139,16 @@ CHARACTER_SET UTF8
 #define qtn_details "详情"
 #define qtn_route_details_fmt "距离:%S\n用时:%S"
 #define qtn_less_than_a_minute "小于 1 分钟"
+
+// Added in version X.XX
+
+#define qtn_reverse_route "Reverse"
+#define qtn_elevation "Elevation"
+#define qtn_get_elevation_failed "Elevation retrieving failed!"
+#define qtn_elevation_api "Elevation API"
+#define qtn_check_updates_at_startup "Check updates at startup"
+#define qtn_every_time "Every time"
+#define qtn_every_day "Once a day"
+#define qtn_every_3_days "Every 3 days"
+#define qtn_weekly "Once a week"
+#define qtn_monthly "Once a month"

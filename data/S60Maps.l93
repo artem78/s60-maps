@@ -17,8 +17,7 @@ CHARACTER_SET UTF8
 #define qtn_tiles_cache_stats "Статистика кешу"
 #define qtn_reset_tiles_cache "Очистити кеш мап"
 #define qtn_confirm_reset_tiles_cache_dialog_text "Кеш для усіх мап буде повністю очищено. Ви впевнені?"
-#define qtn_about_dialog_title "Про програму"
-#define qtn_about_dialog_text "S60Maps Версія %S\nЗбірка: %S\nGit: %S\nАвтор: %S\nWeb: %S\nПодяка: %S та іншим"
+#define qtn_about_dialog_text "Версія: %S\nЗбірка: %S\nGit: %S\nАвтор: %S\nWeb: %S\nПодяка: %S та іншим"
 #define qtn_confirm_exit_dialog_text "Вийти?"
 #define qtn_done "Виконано!"
 #define qtn_stats_line "%S: %d файлів, %S"
@@ -138,3 +137,16 @@ CHARACTER_SET UTF8
 #define qtn_details "Подробности"
 #define qtn_route_details_fmt "Расстояние: %S\nВремя: %S"
 #define qtn_less_than_a_minute "меньше минуты"
+
+// Added in version X.XX
+
+#define qtn_reverse_route "В обратную сторону"
+#define qtn_elevation "Высота местности"
+#define qtn_get_elevation_failed "Ошибка получения высоты!"
+#define qtn_elevation_api "API определения высоты местности"
+#define qtn_check_updates_at_startup "Проверять обновления при запуске"
+#define qtn_every_time "Каждый раз"
+#define qtn_every_day "Раз в день"
+#define qtn_every_3_days "Раз в 3 дня"
+#define qtn_weekly "Раз в неделю"
+#define qtn_monthly "Раз в месяц"

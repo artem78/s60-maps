@@ -16,12 +16,14 @@
 #include "S60Maps.hrh"
 #include "UpdateChecker.h"
 #include "Routing.h"
+#include "Elevation.h"
 
 
 // Classes
 
 class CMapView : public CAknView, public MSearchObserver,
-		public MUpdateCheckerObserver, public MRoutingObserver
+		public MUpdateCheckerObserver, public MRoutingObserver,
+		public MElevationObserver
 	{
 	// Constructors / destructors
 public:
@@ -61,13 +63,19 @@ private:
 	// From MUpdateCheckerObserver
 private:
 	virtual void OnUpdateCheckSuccessL(const TVersionEx& aVersion, const /*TTime&*/ TDesC& aDateTime, 
-			const TDesC& aDescription, const TDesC& aDownloadUrl);
-	virtual void OnUpdateCheckFailedL();
+			const TDesC& aDescription, const TDesC& aDownloadUrl, TBool aAutoCheck);
+	virtual void OnUpdateCheckFailedL(TBool aAutoCheck);
 	
 	// From MRoutingObserver
 private:
 	virtual void OnRouteFound();
 	virtual void OnRouteFailedL();
+	
+	// From MElevationObserver
+private:
+	virtual void OnElevationSuccessL(const TElevationResult& aRes);
+	virtual void OnElevationFailedL(TInt aError);
+	virtual void OnElevationNoDataL();
 	
 	
 	// Custom properties and methods
@@ -79,6 +87,8 @@ public:
 				{ return iSearch; };
 	inline CRouting* Routing()
 		{ return iRouting; }
+	//inline CElevation* Elevation()
+	//	{return iElevation;}
 	
 private:
 	// Constants
@@ -92,6 +102,12 @@ private:
 			{ return KSetTileProviderCommandBaseId + aIdx; };
 	inline static TTileProviderIdx CommandIdToTileProviderIdx(TInt aCommandId)
 			{ return TTileProviderIdx(aCommandId - KSetTileProviderCommandBaseId); };
+public:
+	/*
+	 * @param	aAutoCheck - used to supress "No updates!" message just after program start
+	 */
+	void CheckForUpdatesL(TBool aAutoCheck); // todo move to appui ???
+private:
 	
 	// Command handlers
 	void HandleFindMeL();
@@ -122,12 +138,14 @@ private:
 	void HandleRouteSetDestinationL();
 	void HandleRouteClearL();
 	void HandleRouteShowDetailsL();
+	void HandleRouteReverseL();
+	void HandleGetElevationL();
 	
 	// Others
 	CSearch* iSearch;
 	CUpdateChecker* iUpdChecker; // "lazy" initialization
 	CRouting* iRouting;
-	
+	CElevation* iElevation;
 
 	};
 

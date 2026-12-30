@@ -93,6 +93,7 @@ public:
 	inline TBool HasDestination() const
 		{ return iIsDstSet; }
 	/*inline*/ TBool IsRouteBuilt() const;
+	void Reverse();
 
 	};
 
@@ -164,7 +165,6 @@ private:
 	CHTTPClient2* iHttpClient;
 	HBufC8* iResponseBuff;
 	
-	static void CoordToDes8(const TCoordinate& aCoord, TDes8& aDes, TInt aPrecision = 6);
 	void ProcessApiReponseL();
 
 public:	

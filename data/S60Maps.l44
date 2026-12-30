@@ -18,8 +18,7 @@
 #define qtn_tiles_cache_stats "Estadístiques de les dades dels mapes"
 #define qtn_reset_tiles_cache "Esborra les dades dels mapes"
 #define qtn_confirm_reset_tiles_cache_dialog_text "Aquesta acció eliminarà totes les seves dades de memoria dels mapes. N'està segur?"
-#define qtn_about_dialog_title "Sobre"
-#define qtn_about_dialog_text "S60Maps Versió %S\nBuild: %S\nGit: %S\nAutor: %S\nWeb: %S\nGràcies a: %S i altres"
+#define qtn_about_dialog_text "Versió: %S\nBuild: %S\nGit: %S\nAutor: %S\nWeb: %S\nGràcies a: %S i altres"
 #define qtn_confirm_exit_dialog_text "Està segur que vol sortir-ne?"
 #define qtn_done "Finalitzat!"
 #define qtn_stats_line "%S: %d arxius, %S"
@@ -140,3 +139,16 @@
 #define qtn_details "Details"
 #define qtn_route_details_fmt "Distance: %S\nTime: %S"
 #define qtn_less_than_a_minute "< 1 min"
+
+// Added in version X.XX
+
+#define qtn_reverse_route "Reverse"
+#define qtn_elevation "Elevation"
+#define qtn_get_elevation_failed "Elevation retrieving failed!"
+#define qtn_elevation_api "Elevation API"
+#define qtn_check_updates_at_startup "Check updates at startup"
+#define qtn_every_time "Every time"
+#define qtn_every_day "Once a day"
+#define qtn_every_3_days "Every 3 days"
+#define qtn_weekly "Once a week"
+#define qtn_monthly "Once a month"
