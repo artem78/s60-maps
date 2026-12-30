@@ -103,7 +103,10 @@ private:
 	inline static TTileProviderIdx CommandIdToTileProviderIdx(TInt aCommandId)
 			{ return TTileProviderIdx(aCommandId - KSetTileProviderCommandBaseId); };
 public:
-	void CheckForUpdatesL(TBool aShowDlgOnlyIfUpdateFound); // todo move to appui ???
+	/*
+	 * @param	aAutoCheck - used to supress "No updates!" message just after program start
+	 */
+	void CheckForUpdatesL(TBool aAutoCheck); // todo move to appui ???
 private:
 	
 	// Command handlers
