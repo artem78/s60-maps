@@ -1047,12 +1047,12 @@ RESOURCE ARRAY r_auto_check_update_texts
 	{
 	items =
 		{
-		AVKON_ENUMERATED_TEXT {value = -1;	text = qtn_disabled;},
-		AVKON_ENUMERATED_TEXT {value = 0;	text = qtn_every_time;},
-		AVKON_ENUMERATED_TEXT {value = 1;	text = qtn_every_day;},
-		AVKON_ENUMERATED_TEXT {value = 3;	text = qtn_every_3_days;},
-		AVKON_ENUMERATED_TEXT {value = 7;	text = qtn_weekly;},
-		AVKON_ENUMERATED_TEXT {value = 30;	text = qtn_monthly;}
+		AVKON_ENUMERATED_TEXT {value = EAutoCheckUpdateDisabled;	text = qtn_disabled;},
+		AVKON_ENUMERATED_TEXT {value = EAutoCheckUpdateEveryTime;	text = qtn_every_time;},
+		AVKON_ENUMERATED_TEXT {value = EAutoCheckUpdateDaily;		text = qtn_every_day;},
+		AVKON_ENUMERATED_TEXT {value = EAutoCheckUpdateEvery3Days;	text = qtn_every_3_days;},
+		AVKON_ENUMERATED_TEXT {value = EAutoCheckUpdateWeekly;		text = qtn_weekly;},
+		AVKON_ENUMERATED_TEXT {value = EAutoCheckUpdateMonthly;		text = qtn_monthly;}
 		};
 	}
 
