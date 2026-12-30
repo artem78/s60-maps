@@ -152,7 +152,7 @@ void CSettings::DoExternalizeL(RWriteStream& aStream) const
 	// Added in version 1.25
 	aStream << static_cast<TInt8>(iRouteProfile);
 	
-	// Added in version X.XX
+	// Added in version 1.27
 	aStream << static_cast<TInt8>(iAutoCheckUpdate);
 	aStream << iLastUpdateCheck.Int64();
 	
@@ -260,7 +260,7 @@ void CSettings::DoInternalizeL(RReadStream& aStream, TBool aLegacy, TUint16 aDat
 	
 	if (aConfigFileVersion <= 16) return;
 	
-	// Added in version X.XX
+	// Added in version 1.27
 	aStream >> int8Val;
 	iAutoCheckUpdate = static_cast<TAutoCheckUpdateInterval>(int8Val);
 	aStream >> int64Val;

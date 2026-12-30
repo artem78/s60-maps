@@ -5,7 +5,7 @@
 
 // Main definitions
 _LIT(KProgramName, "S60Maps");
-const TVersion KProgramVersion(1, 26, 1);
+const TVersion KProgramVersion(1, 27, 0);
 const TUint16 KConfigFileVersion = 17;
 
 // Debugging
