@@ -778,8 +778,8 @@ RESOURCE AVKON_SETTING_ITEM_LIST r_setting_item_list
 		AVKON_SETTING_ITEM
 			{
 			identifier = ESettingAutoUpdateCheck;
-			setting_page_resource = r_auto_update_check_setting_page;
-			associated_resource = r_popup_setting_auto_update_check_texts;
+			setting_page_resource = r_auto_check_update_setting_page;
+			associated_resource = r_popup_setting_auto_check_update_texts;
 			name = qtn_check_updates_at_startup;
 			}
 		};
@@ -1023,27 +1023,27 @@ RESOURCE ARRAY r_route_profile_texts
 	}
 
 
-// Show auto update setting
+// Show auto check update setting
 
-RESOURCE AVKON_SETTING_PAGE r_auto_update_check_setting_page
+RESOURCE AVKON_SETTING_PAGE r_auto_check_update_setting_page
 	{
 	//number = 0;  EAknSettingPageNoOrdinalDisplayed
 	label = qtn_check_updates_at_startup;
 	type = EAknCtPopupSettingList;
-	editor_resource_id = r_auto_update_check_popup_setting_list;
+	editor_resource_id = r_auto_check_update_popup_setting_list;
 	}
 
-RESOURCE POPUP_SETTING_LIST r_auto_update_check_popup_setting_list
+RESOURCE POPUP_SETTING_LIST r_auto_check_update_popup_setting_list
 	{
 	flags = 0;
 	}
 
-RESOURCE AVKON_POPUP_SETTING_TEXTS r_popup_setting_auto_update_check_texts
+RESOURCE AVKON_POPUP_SETTING_TEXTS r_popup_setting_auto_check_update_texts
 	{
-	setting_texts_resource = r_auto_update_check_texts;
+	setting_texts_resource = r_auto_check_update_texts;
 	}
 
-RESOURCE ARRAY r_auto_update_check_texts
+RESOURCE ARRAY r_auto_check_update_texts
 	{
 	items =
 		{
