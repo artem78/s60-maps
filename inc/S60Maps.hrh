@@ -75,7 +75,7 @@ enum TS60MapsSettingItemIds
 	ESettingUseDiskCache,
 	ESettingPositioningEnabled,
 	ESettingRouteProfile,
-	ESettingAutoUpdateCheck
+	ESettingAutoCheckUpdate
 	};
 
 // Tile providers

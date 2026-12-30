@@ -109,7 +109,7 @@ CAknSettingItem* CSettingsListBox::CreateSettingItemL(TInt aSettingId)
 			}
 			break;
 			
-		case ESettingAutoUpdateCheck:
+		case ESettingAutoCheckUpdate:
 			{
 			TInt* ptr = (TInt*)(&appUi->Settings()->iUpdateAutoCheckInterval); // TUpdateAutoCheckInterval& --> TInt&
 			settingItem = new (ELeave) CAknEnumeratedTextPopupSettingItem(aSettingId, *ptr);
