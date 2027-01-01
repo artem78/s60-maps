@@ -140,11 +140,17 @@ Download and install latest package file `S60Maps_vX_XX.sis` from [release page]
 
 ## Technical details
 
-All data stored in directory `E:\Data\S60Maps\` (**note:** E drive used regardles of on which drive program installed). Map cache located in `E:\Data\S60Maps\cache\_PAlbTN\<map service>\` directory.
+All data stored in directory `E:\Data\S60Maps\` (**note:** E drive used regardless of on which drive program installed). Map cache located in `E:\Data\S60Maps\cache\_PAlbTN\<map service>\` directory.
 
 Settings store in `store.dat` file. If you have problems with application to run, try to delete this file and run again.
 
 S60Maps uses phone's landmark database and all of them will be accessed within the application. New landmarks will be added to `S60Maps` category.
+
+## Possible problems
+
+### OpenTopoMap doesn't work
+
+If you have any throubles viewing OpenTopoMap map layer try to change to additional reserve server - **OpenTopoMap (backup)**.
 
 ## SSL/TLS/HTTPS
 
